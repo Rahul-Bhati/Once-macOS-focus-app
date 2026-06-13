@@ -15,12 +15,12 @@ Status: ☑ done — menu-bar icon + popover verified. Target lowered to macOS 1
 ## M1 — Single-task input + Start (popover + state machine)
 **Build:** `MenuBarPopover` with one text field + Start button. `FocusSessionManager` (@Observable) state machine `idle → active`. `TaskStore` (in-memory for now). Active state shows task + Complete/Abandon.
 **You test:** type a task, hit Start → popover shows "focusing"; Complete/Abandon return to idle. (No overlay yet.)
-Status: ◐ built & running — awaiting your verification.
+Status: ☑ done — verified.
 
 ## M2 — Focus session timer
 **Build:** Timer logic in `FocusSessionManager`. Open-ended count-up, or pick 25/50/90 min count-down. Live time shown in popover.
 **You test:** start open-ended → counts up; start with a duration → counts down and fires "completed" at zero.
-Status: ☐
+Status: ◐ built & running — awaiting your verification. (DEBUG builds expose a 10s option for fast count-down testing.)
 
 ## M3 — Focus overlay (single display)
 **Build:** `OverlayWindowController` (AppKit `NSWindow`, high window level) + `OverlayView` (SwiftUI: task text, timer, Complete button). Shows only while `active`, on the main display.
