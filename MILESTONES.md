@@ -10,12 +10,12 @@ Legend: ☐ todo · ◐ in progress · ☑ done & verified by you
 **Build:** Create the Xcode project (`Once`, macOS 14+, App Sandbox ON), `OnceApp.swift` with `MenuBarExtra`, a placeholder popover. Folder structure from CLAUDE.md (`Core/`, `UI/`, `Services/`).
 **You test:** `xcodebuild -scheme Once ... build` succeeds; run it → icon shows in menu bar; click → placeholder popover opens.
 **Needs from you:** confirm App Sandbox ON is fine (it's the CLAUDE.md default — I'll proceed unless you say otherwise).
-Status: ◐ built & running — awaiting your verification (icon in menu bar + popover opens). Target lowered to macOS 13 (your machine is Ventura).
+Status: ☑ done — menu-bar icon + popover verified. Target lowered to macOS 13 (your machine is Ventura).
 
 ## M1 — Single-task input + Start (popover + state machine)
 **Build:** `MenuBarPopover` with one text field + Start button. `FocusSessionManager` (@Observable) state machine `idle → active`. `TaskStore` (in-memory for now). Active state shows task + Complete/Abandon.
 **You test:** type a task, hit Start → popover shows "focusing"; Complete/Abandon return to idle. (No overlay yet.)
-Status: ☐
+Status: ◐ built & running — awaiting your verification.
 
 ## M2 — Focus session timer
 **Build:** Timer logic in `FocusSessionManager`. Open-ended count-up, or pick 25/50/90 min count-down. Live time shown in popover.
