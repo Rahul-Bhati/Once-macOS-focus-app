@@ -25,12 +25,12 @@ Status: ☑ done — verified. (DEBUG builds expose a 10s option for fast count-
 ## M3 — Focus overlay (single display)
 **Build:** `OverlayWindowController` (AppKit `NSWindow`, high window level) + `OverlayView` (SwiftUI: task text, timer, Complete button). Shows only while `active`, on the main display.
 **You test:** Start → full-screen overlay covers main screen with task + timer; Complete dismisses it.
-Status: ◐ built & running — awaiting your verification.
+Status: ☑ done — verified.
 
 ## M4 — Overlay multi-display + full-screen spaces
 **Build:** One window per `NSScreen`; `collectionBehavior` = `.canJoinAllSpaces` + `.fullScreenAuxiliary`; observe `didChangeScreenParametersNotification` for monitor hotplug.
 **You test:** with 2 monitors overlay covers both; overlay appears over a full-screen app (e.g. full-screen Safari).
-Status: ☐
+Status: ◐ built & running — awaiting your verification. (Dev machine reports 1 display; multi-monitor needs your hardware to confirm.)
 
 ## M5 — Persistence (UserDefaults)
 **Build:** `TaskStore` + `SettingsStore` persist last task, default duration, lifetime completion count.

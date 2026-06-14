@@ -2,23 +2,40 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// Manages the focus overlay `NSWindow`. SwiftUI can't set window levels, so this is AppKit.
-/// Subscribes to the session state and shows the overlay only while `.active`.
-/// M3 covers the main display only; multi-display arrives in M4.
+/// Manages the focus overlay windows. SwiftUI can't set window levels, so this is AppKit.
+/// One borderless window per `NSScreen` at `.screenSaver` level, joining all spaces and
+/// full-screen auxiliaries. Rebuilds on display hot-plug. Shown only while `.active`.
 final class OverlayWindowController {
     private let session: FocusSessionManager
     private let taskStore: TaskStore
-    private var window: NSWindow?
-    private var cancellable: AnyCancellable?
+    private var windows: [NSWindow] = []
+    private var stateCancellable: AnyCancellable?
+    private var screenObserver: NSObjectProtocol?
 
     init(session: FocusSessionManager, taskStore: TaskStore) {
         self.session = session
         self.taskStore = taskStore
-        cancellable = session.$state
+
+        stateCancellable = session.$state
             .removeDuplicates()
             .sink { [weak self] state in
                 self?.handle(state)
             }
+
+        // Rebuild when monitors are added/removed or resolution changes mid-session.
+        screenObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.screensChanged()
+        }
+    }
+
+    deinit {
+        if let screenObserver {
+            NotificationCenter.default.removeObserver(screenObserver)
+        }
     }
 
     private func handle(_ state: SessionState) {
@@ -28,9 +45,21 @@ final class OverlayWindowController {
         }
     }
 
-    private func show() {
-        guard window == nil, let screen = NSScreen.main else { return }
+    private func screensChanged() {
+        guard session.state == .active else { return }
+        // Simplest correct approach: tear down and recreate windows for the new layout.
+        hide()
+        show()
+    }
 
+    private func show() {
+        guard windows.isEmpty else { return }
+        windows = NSScreen.screens.map(makeWindow(for:))
+        NSApp.activate(ignoringOtherApps: true)
+        windows.forEach { $0.makeKeyAndOrderFront(nil) }
+    }
+
+    private func makeWindow(for screen: NSScreen) -> NSWindow {
         let hosting = NSHostingController(
             rootView: OverlayView()
                 .environmentObject(session)
@@ -45,23 +74,20 @@ final class OverlayWindowController {
         )
         window.contentViewController = hosting
         window.setFrame(screen.frame, display: true)
-        // High enough to sit above normal windows; .fullScreenAuxiliary lets it
-        // join full-screen spaces (exercised properly in M4).
         window.level = .screenSaver
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = false
         window.isReleasedWhenClosed = false
-
-        self.window = window
-        NSApp.activate(ignoringOtherApps: true)
-        window.makeKeyAndOrderFront(nil)
+        return window
     }
 
     private func hide() {
-        window?.orderOut(nil)
-        window?.contentViewController = nil
-        window = nil
+        for window in windows {
+            window.orderOut(nil)
+            window.contentViewController = nil
+        }
+        windows.removeAll()
     }
 }
