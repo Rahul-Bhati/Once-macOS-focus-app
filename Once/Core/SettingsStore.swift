@@ -13,11 +13,17 @@ final class SettingsStore: ObservableObject {
         didSet { defaults.set(nudgesEnabled, forKey: Key.nudgesEnabled) }
     }
 
+    /// Whether first-run onboarding has been completed.
+    @Published var hasOnboarded: Bool {
+        didSet { defaults.set(hasOnboarded, forKey: Key.hasOnboarded) }
+    }
+
     private let defaults: UserDefaults
 
     private enum Key {
         static let defaultDuration = "defaultDuration"
         static let nudgesEnabled = "nudgesEnabled"
+        static let hasOnboarded = "hasOnboarded"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -26,5 +32,6 @@ final class SettingsStore: ObservableObject {
         self.defaultDuration = stored.flatMap(DurationChoice.init(storageKey:)) ?? .open
         // Default ON; only treat an explicitly-stored false as off.
         self.nudgesEnabled = defaults.object(forKey: Key.nudgesEnabled) as? Bool ?? true
+        self.hasOnboarded = defaults.bool(forKey: Key.hasOnboarded)
     }
 }

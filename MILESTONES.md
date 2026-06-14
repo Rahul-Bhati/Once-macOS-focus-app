@@ -46,12 +46,12 @@ Status: ☑ done — verified.
 **Build:** Add the `KeyboardShortcuts` package (the one pre-approved dependency). Bind a default (⌥Space) to start/stop focus from anywhere.
 **You test:** hotkey toggles a focus session even when the app isn't focused.
 **Needs from you:** confirm before I add the SPM dependency.
-Status: ◐ built & running — awaiting your verification. (KeyboardShortcuts 2.0.1 added. Default hotkey ⌥Space; recorder UI to change it lands in M8.)
+Status: ☑ done — verified. (KeyboardShortcuts 2.0.1; default hotkey ⌥Space.)
 
 ## M8 — Onboarding + Settings + launch-at-login
 **Build:** `OnboardingView` (first-run, permission asks), `SettingsView` (default duration, nudge on/off, launch-at-login toggle), `LoginItemService` via `SMAppService.mainApp`.
 **You test:** fresh launch shows onboarding; settings persist; launch-at-login toggle adds/removes the login item.
-Status: ☐
+Status: ◐ built & running — awaiting your verification. (Launch-at-login may not stick for an unsigned DerivedData build — see note.)
 
 ## M9 — App icon + notarized DMG
 **Build:** app icon asset set; release build config; notarized DMG.

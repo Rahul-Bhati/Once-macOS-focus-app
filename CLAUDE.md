@@ -99,7 +99,7 @@ Services/
 - [x] Drift detection
 - [x] Persistence (UserDefaults)
 - [x] Global hotkey
-- [ ] Onboarding + settings + launch-at-login
+- [x] Onboarding + settings + launch-at-login
 - [ ] App icon + notarized DMG
 
 Update the checkboxes as you go.

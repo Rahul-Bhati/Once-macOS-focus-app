@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 /// The menu-bar popover. Shows the task input when idle, the active session when focusing.
 struct MenuBarPopover: View {
@@ -14,9 +15,32 @@ struct MenuBarPopover: View {
             case .active:
                 activeView
             }
+
+            Divider()
+            footer
         }
         .padding(16)
         .frame(width: 280)
+    }
+
+    private var footer: some View {
+        HStack {
+            Button("Settings…") { openSettings() }
+            Spacer()
+            Button("Quit") { NSApplication.shared.terminate(nil) }
+        }
+        .buttonStyle(.borderless)
+        .font(.caption)
+        .foregroundStyle(.secondary)
+    }
+
+    private func openSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        if #available(macOS 14, *) {
+            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        } else {
+            NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+        }
     }
 
     // MARK: - Idle
