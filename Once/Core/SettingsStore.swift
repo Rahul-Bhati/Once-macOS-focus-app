@@ -8,15 +8,23 @@ final class SettingsStore: ObservableObject {
         didSet { defaults.set(defaultDuration.storageKey, forKey: Key.defaultDuration) }
     }
 
+    /// Whether drift nudges fire when the user switches away mid-session.
+    @Published var nudgesEnabled: Bool {
+        didSet { defaults.set(nudgesEnabled, forKey: Key.nudgesEnabled) }
+    }
+
     private let defaults: UserDefaults
 
     private enum Key {
         static let defaultDuration = "defaultDuration"
+        static let nudgesEnabled = "nudgesEnabled"
     }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         let stored = defaults.string(forKey: Key.defaultDuration)
         self.defaultDuration = stored.flatMap(DurationChoice.init(storageKey:)) ?? .open
+        // Default ON; only treat an explicitly-stored false as off.
+        self.nudgesEnabled = defaults.object(forKey: Key.nudgesEnabled) as? Bool ?? true
     }
 }

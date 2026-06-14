@@ -95,8 +95,8 @@ Services/
 - [x] Focus session state machine + timer
 - [x] Overlay window (single display)
 - [x] Overlay multi-display
-- [ ] Notification suppression / nudges
-- [ ] Drift detection
+- [x] Notification suppression / nudges
+- [x] Drift detection
 - [x] Persistence (UserDefaults)
 - [ ] Global hotkey
 - [ ] Onboarding + settings + launch-at-login

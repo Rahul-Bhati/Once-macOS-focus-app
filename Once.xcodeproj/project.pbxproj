@@ -17,6 +17,9 @@
 		1A0000000000000000000044 /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000035 /* OverlayView.swift */; };
 		1A0000000000000000000045 /* DurationChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000036 /* DurationChoice.swift */; };
 		1A0000000000000000000046 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000037 /* SettingsStore.swift */; };
+		1A0000000000000000000047 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000038 /* NotificationService.swift */; };
+		1A0000000000000000000048 /* ActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000039 /* ActivityMonitor.swift */; };
+		1A0000000000000000000049 /* DriftCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A000000000000000000003A /* DriftCoordinator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +35,9 @@
 		1A0000000000000000000035 /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000036 /* DurationChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationChoice.swift; sourceTree = "<group>"; };
 		1A0000000000000000000037 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		1A0000000000000000000038 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		1A0000000000000000000039 /* ActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityMonitor.swift; sourceTree = "<group>"; };
+		1A000000000000000000003A /* DriftCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftCoordinator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +73,7 @@
 				1A0000000000000000000010 /* OnceApp.swift */,
 				1A0000000000000000000033 /* Core */,
 				1A0000000000000000000014 /* UI */,
+				1A000000000000000000003C /* Services */,
 				1A0000000000000000000012 /* Assets.xcassets */,
 				1A0000000000000000000013 /* Once.entitlements */,
 			);
@@ -81,8 +88,18 @@
 				1A0000000000000000000032 /* TaskStore.swift */,
 				1A0000000000000000000036 /* DurationChoice.swift */,
 				1A0000000000000000000037 /* SettingsStore.swift */,
+				1A0000000000000000000039 /* ActivityMonitor.swift */,
+				1A000000000000000000003A /* DriftCoordinator.swift */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		1A000000000000000000003C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1A0000000000000000000038 /* NotificationService.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		1A0000000000000000000014 /* UI */ = {
@@ -173,6 +190,9 @@
 				1A0000000000000000000043 /* OverlayWindowController.swift in Sources */,
 				1A0000000000000000000045 /* DurationChoice.swift in Sources */,
 				1A0000000000000000000046 /* SettingsStore.swift in Sources */,
+				1A0000000000000000000047 /* NotificationService.swift in Sources */,
+				1A0000000000000000000048 /* ActivityMonitor.swift in Sources */,
+				1A0000000000000000000049 /* DriftCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

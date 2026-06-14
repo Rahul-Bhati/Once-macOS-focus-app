@@ -6,14 +6,22 @@ struct OnceApp: App {
     @StateObject private var settings: SettingsStore
     private let taskStore: TaskStore
     private let overlay: OverlayWindowController
+    private let drift: DriftCoordinator
 
     init() {
         let store = TaskStore()
+        let settings = SettingsStore()
         let session = FocusSessionManager(taskStore: store)
         taskStore = store
         overlay = OverlayWindowController(session: session, taskStore: store)
+        drift = DriftCoordinator(
+            session: session,
+            taskStore: store,
+            settings: settings,
+            notifications: NotificationService()
+        )
         _session = StateObject(wrappedValue: session)
-        _settings = StateObject(wrappedValue: SettingsStore())
+        _settings = StateObject(wrappedValue: settings)
     }
 
     var body: some Scene {
