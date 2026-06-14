@@ -40,13 +40,13 @@ Status: ☑ done — verified.
 ## M6 — Notification nudges + drift detection
 **Build:** `NotificationService` (request `UNUserNotificationCenter` auth on first session). `ActivityMonitor` wraps `NSWorkspace.didActivateApplicationNotification` → fires a subtle "You're focusing on: X" nudge when you switch away during a session.
 **You test:** start a session, switch to another app → get the drift nudge; first run prompts for notification permission.
-Status: ◐ built & running — awaiting your verification.
+Status: ☑ done — verified.
 
 ## M7 — Global hotkey
 **Build:** Add the `KeyboardShortcuts` package (the one pre-approved dependency). Bind a default (⌥Space) to start/stop focus from anywhere.
 **You test:** hotkey toggles a focus session even when the app isn't focused.
 **Needs from you:** confirm before I add the SPM dependency.
-Status: ☐
+Status: ◐ built & running — awaiting your verification. (KeyboardShortcuts 2.0.1 added. Default hotkey ⌥Space; recorder UI to change it lands in M8.)
 
 ## M8 — Onboarding + Settings + launch-at-login
 **Build:** `OnboardingView` (first-run, permission asks), `SettingsView` (default duration, nudge on/off, launch-at-login toggle), `LoginItemService` via `SMAppService.mainApp`.

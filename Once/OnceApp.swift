@@ -7,6 +7,7 @@ struct OnceApp: App {
     private let taskStore: TaskStore
     private let overlay: OverlayWindowController
     private let drift: DriftCoordinator
+    private let hotkey: HotkeyService
 
     init() {
         let store = TaskStore()
@@ -20,6 +21,7 @@ struct OnceApp: App {
             settings: settings,
             notifications: NotificationService()
         )
+        hotkey = HotkeyService(session: session, taskStore: store, settings: settings)
         _session = StateObject(wrappedValue: session)
         _settings = StateObject(wrappedValue: settings)
     }

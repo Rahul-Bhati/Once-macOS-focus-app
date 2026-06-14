@@ -98,7 +98,7 @@ Services/
 - [x] Notification suppression / nudges
 - [x] Drift detection
 - [x] Persistence (UserDefaults)
-- [ ] Global hotkey
+- [x] Global hotkey
 - [ ] Onboarding + settings + launch-at-login
 - [ ] App icon + notarized DMG
 
