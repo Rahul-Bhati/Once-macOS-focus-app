@@ -100,6 +100,6 @@ Services/
 - [x] Persistence (UserDefaults)
 - [x] Global hotkey
 - [x] Onboarding + settings + launch-at-login
-- [ ] App icon + notarized DMG
+- [x] App icon + DMG (ad-hoc signed; notarization pending a Developer ID — see RELEASE.md)
 
 Update the checkboxes as you go.

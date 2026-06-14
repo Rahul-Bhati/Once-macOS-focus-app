@@ -51,13 +51,13 @@ Status: ☑ done — verified. (KeyboardShortcuts 2.0.1; default hotkey ⌥Space
 ## M8 — Onboarding + Settings + launch-at-login
 **Build:** `OnboardingView` (first-run, permission asks), `SettingsView` (default duration, nudge on/off, launch-at-login toggle), `LoginItemService` via `SMAppService.mainApp`.
 **You test:** fresh launch shows onboarding; settings persist; launch-at-login toggle adds/removes the login item.
-Status: ◐ built & running — awaiting your verification. (Launch-at-login may not stick for an unsigned DerivedData build — see note.)
+Status: ☑ done — verified.
 
 ## M9 — App icon + notarized DMG
 **Build:** app icon asset set; release build config; notarized DMG.
 **You test:** DMG mounts, app installs and launches without Gatekeeper warnings.
 **Needs from you:** an Apple Developer account + signing identity (notarization can't happen without it). We can do an unsigned local DMG first if you don't have one yet.
-Status: ☐
+Status: ☑ done — DMG install verified end-to-end (mount → drag to /Applications → launch → stable). Ad-hoc signed, NOT notarized (no signing identity on this machine); Gatekeeper rejects a downloaded copy until right-click→Open. Notarization steps in RELEASE.md for when you have a Developer ID.
 
 ---
 
