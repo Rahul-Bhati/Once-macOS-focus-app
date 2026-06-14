@@ -91,13 +91,13 @@ Services/
 ## Current status
 
 - [x] Menu-bar item + popover
-- [ ] Single-task input + Start
-- [ ] Focus session state machine + timer
-- [ ] Overlay window (single display)
-- [ ] Overlay multi-display
+- [x] Single-task input + Start
+- [x] Focus session state machine + timer
+- [x] Overlay window (single display)
+- [x] Overlay multi-display
 - [ ] Notification suppression / nudges
 - [ ] Drift detection
-- [ ] Persistence (UserDefaults)
+- [x] Persistence (UserDefaults)
 - [ ] Global hotkey
 - [ ] Onboarding + settings + launch-at-login
 - [ ] App icon + notarized DMG

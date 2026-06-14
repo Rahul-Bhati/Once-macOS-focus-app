@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct OnceApp: App {
     @StateObject private var session: FocusSessionManager
+    @StateObject private var settings: SettingsStore
     private let taskStore: TaskStore
     private let overlay: OverlayWindowController
 
@@ -12,6 +13,7 @@ struct OnceApp: App {
         taskStore = store
         overlay = OverlayWindowController(session: session, taskStore: store)
         _session = StateObject(wrappedValue: session)
+        _settings = StateObject(wrappedValue: SettingsStore())
     }
 
     var body: some Scene {
@@ -21,6 +23,7 @@ struct OnceApp: App {
             MenuBarPopover()
                 .environmentObject(session)
                 .environmentObject(taskStore)
+                .environmentObject(settings)
         }
         .menuBarExtraStyle(.window)
     }

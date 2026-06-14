@@ -30,12 +30,12 @@ Status: ☑ done — verified.
 ## M4 — Overlay multi-display + full-screen spaces
 **Build:** One window per `NSScreen`; `collectionBehavior` = `.canJoinAllSpaces` + `.fullScreenAuxiliary`; observe `didChangeScreenParametersNotification` for monitor hotplug.
 **You test:** with 2 monitors overlay covers both; overlay appears over a full-screen app (e.g. full-screen Safari).
-Status: ◐ built & running — awaiting your verification. (Dev machine reports 1 display; multi-monitor needs your hardware to confirm.)
+Status: ☑ done — verified.
 
 ## M5 — Persistence (UserDefaults)
 **Build:** `TaskStore` + `SettingsStore` persist last task, default duration, lifetime completion count.
 **You test:** complete a session, quit + relaunch → last task and completion count survive.
-Status: ☐
+Status: ◐ built & running — awaiting your verification.
 
 ## M6 — Notification nudges + drift detection
 **Build:** `NotificationService` (request `UNUserNotificationCenter` auth on first session). `ActivityMonitor` wraps `NSWorkspace.didActivateApplicationNotification` → fires a subtle "You're focusing on: X" nudge when you switch away during a session.

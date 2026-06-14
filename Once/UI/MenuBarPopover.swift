@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarPopover: View {
     @EnvironmentObject private var session: FocusSessionManager
     @EnvironmentObject private var taskStore: TaskStore
+    @EnvironmentObject private var settings: SettingsStore
 
     var body: some View {
         VStack(spacing: 12) {
@@ -21,7 +22,6 @@ struct MenuBarPopover: View {
     // MARK: - Idle
 
     @State private var draft: String = ""
-    @State private var duration: DurationChoice = .open
 
     private var idleView: some View {
         VStack(spacing: 12) {
@@ -35,9 +35,9 @@ struct MenuBarPopover: View {
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(start)
 
-            Picker("Duration", selection: $duration) {
+            Picker("Duration", selection: $settings.defaultDuration) {
                 ForEach(DurationChoice.available) { choice in
-                    Text(choice.rawValue).tag(choice)
+                    Text(choice.label).tag(choice)
                 }
             }
             .pickerStyle(.segmented)
@@ -56,10 +56,14 @@ struct MenuBarPopover: View {
                     .foregroundStyle(.tertiary)
             }
         }
+        .onAppear {
+            // Pre-fill with the last task so a relaunch picks up where you left off.
+            if draft.isEmpty { draft = taskStore.lastTask }
+        }
     }
 
     private func start() {
-        session.start(task: draft, duration: duration.seconds)
+        session.start(task: draft, duration: settings.defaultDuration.seconds)
         draft = ""
     }
 
@@ -96,35 +100,5 @@ struct MenuBarPopover: View {
                 .frame(maxWidth: .infinity)
             }
         }
-    }
-}
-
-/// Session-length options shown in the idle picker.
-private enum DurationChoice: String, CaseIterable, Identifiable {
-    case open = "Open"
-    case test10s = "10s"
-    case m25 = "25m"
-    case m50 = "50m"
-    case m90 = "90m"
-
-    var id: String { rawValue }
-
-    var seconds: TimeInterval? {
-        switch self {
-        case .open: return nil
-        case .test10s: return 10
-        case .m25: return 25 * 60
-        case .m50: return 50 * 60
-        case .m90: return 90 * 60
-        }
-    }
-
-    /// The 10s option exists only in debug builds for fast count-down testing.
-    static var available: [DurationChoice] {
-        #if DEBUG
-        return [.open, .test10s, .m25, .m50, .m90]
-        #else
-        return [.open, .m25, .m50, .m90]
-        #endif
     }
 }

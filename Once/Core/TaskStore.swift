@@ -1,16 +1,34 @@
 import Foundation
 
 /// Owns the single task and the lifetime completion count.
-/// In-memory for M1; UserDefaults persistence arrives in M5.
+/// Completion count and last task persist via UserDefaults; `activeTask` is session-only.
 final class TaskStore: ObservableObject {
     /// The task the user is currently committed to. Empty when idle.
     @Published private(set) var activeTask: String = ""
 
+    /// The most recently committed task — used to pre-fill the input on next launch.
+    @Published private(set) var lastTask: String
+
     /// Lifetime count of completed focus sessions — the marketing/vanity metric.
-    @Published private(set) var completionCount: Int = 0
+    @Published private(set) var completionCount: Int
+
+    private let defaults: UserDefaults
+
+    private enum Key {
+        static let lastTask = "lastTask"
+        static let completionCount = "completionCount"
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        self.lastTask = defaults.string(forKey: Key.lastTask) ?? ""
+        self.completionCount = defaults.integer(forKey: Key.completionCount)
+    }
 
     func setActiveTask(_ title: String) {
         activeTask = title
+        lastTask = title
+        defaults.set(title, forKey: Key.lastTask)
     }
 
     func clearActiveTask() {
@@ -19,5 +37,6 @@ final class TaskStore: ObservableObject {
 
     func recordCompletion() {
         completionCount += 1
+        defaults.set(completionCount, forKey: Key.completionCount)
     }
 }
