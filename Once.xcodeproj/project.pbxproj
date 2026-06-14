@@ -13,6 +13,8 @@
 		1A0000000000000000000040 /* SessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000030 /* SessionState.swift */; };
 		1A0000000000000000000041 /* FocusSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000031 /* FocusSessionManager.swift */; };
 		1A0000000000000000000042 /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000032 /* TaskStore.swift */; };
+		1A0000000000000000000043 /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000034 /* OverlayWindowController.swift */; };
+		1A0000000000000000000044 /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000035 /* OverlayView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +26,8 @@
 		1A0000000000000000000030 /* SessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionState.swift; sourceTree = "<group>"; };
 		1A0000000000000000000031 /* FocusSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSessionManager.swift; sourceTree = "<group>"; };
 		1A0000000000000000000032 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
+		1A0000000000000000000034 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+		1A0000000000000000000035 /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -79,6 +83,8 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000011 /* MenuBarPopover.swift */,
+				1A0000000000000000000035 /* OverlayView.swift */,
+				1A0000000000000000000034 /* OverlayWindowController.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -157,6 +163,8 @@
 				1A0000000000000000000040 /* SessionState.swift in Sources */,
 				1A0000000000000000000041 /* FocusSessionManager.swift in Sources */,
 				1A0000000000000000000042 /* TaskStore.swift in Sources */,
+				1A0000000000000000000044 /* OverlayView.swift in Sources */,
+				1A0000000000000000000043 /* OverlayWindowController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

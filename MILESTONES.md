@@ -20,12 +20,12 @@ Status: ☑ done — verified.
 ## M2 — Focus session timer
 **Build:** Timer logic in `FocusSessionManager`. Open-ended count-up, or pick 25/50/90 min count-down. Live time shown in popover.
 **You test:** start open-ended → counts up; start with a duration → counts down and fires "completed" at zero.
-Status: ◐ built & running — awaiting your verification. (DEBUG builds expose a 10s option for fast count-down testing.)
+Status: ☑ done — verified. (DEBUG builds expose a 10s option for fast count-down testing.)
 
 ## M3 — Focus overlay (single display)
 **Build:** `OverlayWindowController` (AppKit `NSWindow`, high window level) + `OverlayView` (SwiftUI: task text, timer, Complete button). Shows only while `active`, on the main display.
 **You test:** Start → full-screen overlay covers main screen with task + timer; Complete dismisses it.
-Status: ☐
+Status: ◐ built & running — awaiting your verification.
 
 ## M4 — Overlay multi-display + full-screen spaces
 **Build:** One window per `NSScreen`; `collectionBehavior` = `.canJoinAllSpaces` + `.fullScreenAuxiliary`; observe `didChangeScreenParametersNotification` for monitor hotplug.

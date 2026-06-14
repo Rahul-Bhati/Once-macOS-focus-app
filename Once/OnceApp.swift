@@ -4,11 +4,14 @@ import SwiftUI
 struct OnceApp: App {
     @StateObject private var session: FocusSessionManager
     private let taskStore: TaskStore
+    private let overlay: OverlayWindowController
 
     init() {
         let store = TaskStore()
+        let session = FocusSessionManager(taskStore: store)
         taskStore = store
-        _session = StateObject(wrappedValue: FocusSessionManager(taskStore: store))
+        overlay = OverlayWindowController(session: session, taskStore: store)
+        _session = StateObject(wrappedValue: session)
     }
 
     var body: some Scene {
